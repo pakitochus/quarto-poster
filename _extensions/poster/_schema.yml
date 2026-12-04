@@ -1,0 +1,66 @@
+# Schema for the poster extension
+$schema: https://m.canouil.dev/quarto-wizard/assets/schema/v2/extension-schema.json
+
+formats:
+  poster-html:
+    poster-logos:
+      type: array
+      title: Header logos
+      description: "Logos displayed in coloured panels on the left of the poster header."
+      items:
+        type: object
+        additionalProperties: false
+        properties:
+          path:
+            type: string
+            required: true
+            description: "Path to the logo image, relative to the document."
+            completion:
+              type: file
+              extensions: [.svg, .png, .jpg, .jpeg, .webp]
+          panel-class:
+            type: string
+            enum: [bg-black, bg-red]
+            description: "Background colour class of the panel behind the logo."
+
+classes:
+  poster:
+    description: "Wraps the whole poster body."
+  grid:
+    description: "Twelve-column grid container; children use .g-col-N to span N columns."
+  g-col-1:
+    description: "Grid child spanning 1 of 12 columns."
+  g-col-2:
+    description: "Grid child spanning 2 of 12 columns."
+  g-col-3:
+    description: "Grid child spanning 3 of 12 columns."
+  g-col-4:
+    description: "Grid child spanning 4 of 12 columns."
+  g-col-5:
+    description: "Grid child spanning 5 of 12 columns."
+  g-col-6:
+    description: "Grid child spanning 6 of 12 columns (half width)."
+  g-col-7:
+    description: "Grid child spanning 7 of 12 columns."
+  g-col-8:
+    description: "Grid child spanning 8 of 12 columns."
+  g-col-9:
+    description: "Grid child spanning 9 of 12 columns."
+  g-col-10:
+    description: "Grid child spanning 10 of 12 columns."
+  g-col-11:
+    description: "Grid child spanning 11 of 12 columns."
+  g-col-12:
+    description: "Grid child spanning all 12 columns (full width)."
+  sec-band:
+    description: "Full-width coloured band for a section."
+  sec-line:
+    description: "Section heading with a coloured rule above it."
+  sub:
+    description: "Uppercase subsection heading, for level-3 headings."
+  box-dark:
+    description: "Dark highlight box; tables inside switch to light-on-dark."
+  findings:
+    description: "Bullet-list styling for coloured backgrounds, with extra spacing."
+  poster-footer:
+    description: "Footer line(s) at the bottom of the poster."

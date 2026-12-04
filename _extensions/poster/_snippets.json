@@ -1,0 +1,110 @@
+{
+  "Poster body": {
+    "prefix": "poster",
+    "body": ["::: {.poster}", "", "$0", "", ":::"],
+    "description": "Insert the .poster wrapper for the whole poster body."
+  },
+  "Section band": {
+    "prefix": "sec-band",
+    "body": ["::: {.sec-band}", "## ${1:1. Section title}", "", "$0", ":::"],
+    "description": "Insert a full-width coloured section band."
+  },
+  "Section line heading": {
+    "prefix": "sec-line",
+    "body": ["::: {.sec-line}", "## ${1:2. Section title}", ":::", "", "$0"],
+    "description": "Insert a section heading with a coloured top rule."
+  },
+  "Subsection heading": {
+    "prefix": "sub",
+    "body": ["### ${1:Subsection title} {.sub}", "", "$0"],
+    "description": "Insert an uppercase subsection heading."
+  },
+  "Grid with two equal columns": {
+    "prefix": "grid-2",
+    "body": [
+      "::: {.grid}",
+      "",
+      "::: {.g-col-6}",
+      "${1:Left column}",
+      ":::",
+      "",
+      "::: {.g-col-6}",
+      "${2:Right column}",
+      ":::",
+      "",
+      ":::"
+    ],
+    "description": "Insert a 12-column grid with two half-width columns."
+  },
+  "Grid with custom columns": {
+    "prefix": "grid-cols",
+    "body": [
+      "::: {.grid}",
+      "",
+      "::: {.g-col-${1:7}}",
+      "${3:Left column}",
+      ":::",
+      "",
+      "::: {.g-col-${2:5}}",
+      "${4:Right column}",
+      ":::",
+      "",
+      ":::"
+    ],
+    "description": "Insert a 12-column grid with two columns of chosen widths."
+  },
+  "Grid column": {
+    "prefix": "g-col",
+    "body": ["::: {.g-col-${1|1,2,3,4,5,6,7,8,9,10,11,12|}}", "$0", ":::"],
+    "description": "Insert a grid column spanning N of 12 columns."
+  },
+  "Dark box": {
+    "prefix": "box-dark",
+    "body": ["::: {.box-dark}", "### ${1:Box title} {.text-white}", "", "$0", ":::"],
+    "description": "Insert a dark highlight box."
+  },
+  "Key findings band": {
+    "prefix": "findings",
+    "body": [
+      "::: {.sec-band}",
+      "## ${1:Key findings}",
+      "",
+      "::: {.grid .findings}",
+      "::: {.g-col-6}",
+      "* **${2:First takeaway}:** ${3:Text.}",
+      ":::",
+      "::: {.g-col-6}",
+      "* **${4:Second takeaway}:** ${5:Text.}",
+      ":::",
+      ":::",
+      ":::"
+    ],
+    "description": "Insert a coloured band with two columns of key findings."
+  },
+  "Figure": {
+    "prefix": "figure",
+    "body": ["![${1:Caption.}](${2:images/figure.svg}){#fig-${3:id} width=\"100%\"}"],
+    "description": "Insert a cross-referenceable full-width figure."
+  },
+  "Poster footer": {
+    "prefix": "footer",
+    "body": [
+      "::: {.poster-footer}",
+      "<span>${1:\\*corresponding.author@example.org · Research Group}</span>",
+      "<span>${2:Presented at Conference Name 20XX (City, Country)}</span>",
+      "",
+      "**Funding:** ${3:Acknowledge grants here.}",
+      ":::"
+    ],
+    "description": "Insert the poster footer with contact, venue and funding."
+  },
+  "Header logos": {
+    "prefix": "logos",
+    "body": [
+      "poster-logos:",
+      "  - path: \"${1:images/logo-a.svg}\"",
+      "    panel-class: \"${2|bg-black,bg-red|}\""
+    ],
+    "description": "Insert the poster-logos YAML block for the header."
+  }
+}
